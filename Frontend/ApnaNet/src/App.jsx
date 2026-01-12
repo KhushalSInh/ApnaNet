@@ -1,33 +1,31 @@
+// src/App.jsx
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import Website from './Website/web'; // Import your Website component
+// import Chat from './Chat/Chat'; // You'll create this later
+// import Dashboard from './Dashboard/Dashboard'; // You'll create this later
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // Initially not logged in
+  const [userData, setUserData] = useState(null);
+
+  // Handle login success
+  const handleLoginSuccess = (userData) => {
+    setUserData(userData);
+    setIsLoggedIn(true);
+  };
+
+  // Handle logout
+  const handleLogout = () => {
+    setUserData(null);
+    setIsLoggedIn(false);
+  };
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Website onLoginSuccess={handleLoginSuccess} />
+     
     </>
   )
 }
