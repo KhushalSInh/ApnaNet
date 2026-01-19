@@ -21,7 +21,7 @@ const Website = ({ onLoginSuccess }) => {
     message: ''
   });
 
-  
+
 
   const features = [
     { icon: "💬", title: "Smart Chatting", description: "Group chats, media sharing, voice messages" },
@@ -75,7 +75,7 @@ const Website = ({ onLoginSuccess }) => {
 
   // Home Section
   const HomeSection = () => (
-      <Home setCurrentSection={setCurrentSection} />
+    <Home setCurrentSection={setCurrentSection} />
   );
 
   // Features Section
@@ -110,7 +110,7 @@ const Website = ({ onLoginSuccess }) => {
 
   // About Section
   const AboutSection = () => (
-      <AboutUs />
+    <AboutUs />
   );
   // Contact Section
   const ContactSection = () => (
@@ -119,7 +119,7 @@ const Website = ({ onLoginSuccess }) => {
 
   // Login Section
   const LoginSection = () => (
-    <Login  ></Login>
+    <Login />
   );
 
   // Footer

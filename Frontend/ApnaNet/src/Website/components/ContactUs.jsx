@@ -38,7 +38,7 @@ const ContactUs = () => {
                                    <span className="text-2xl">📍</span>
                               </div>
                               <h3 className="font-bold text-lg mb-2">Our Location</h3>
-                              <p className="text-gray-600">123 Social Street, Digital City</p>
+                              <p className="text-gray-600">Palitana , Bhavanger</p>
                          </div>
 
                          <div className="bg-white p-6 rounded-xl shadow-md">
@@ -46,7 +46,7 @@ const ContactUs = () => {
                                    <span className="text-2xl">📧</span>
                               </div>
                               <h3 className="font-bold text-lg mb-2">Email Us</h3>
-                              <p className="text-gray-600">support@pnanet.com</p>
+                              <p className="text-gray-600">Khushalsinh09@outlook.com</p>
                          </div>
 
                          <div className="bg-white p-6 rounded-xl shadow-md">
@@ -54,7 +54,7 @@ const ContactUs = () => {
                                    <span className="text-2xl">📞</span>
                               </div>
                               <h3 className="font-bold text-lg mb-2">Call Us</h3>
-                              <p className="text-gray-600">+1 (555) 123-4567</p>
+                              <p className="text-gray-600">+91 9173391051</p>
                          </div>
                     </div>
 
