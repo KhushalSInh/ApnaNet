@@ -1,33 +1,41 @@
-// src/App.jsx
-import { useState } from 'react'
-import './App.css'
-import Website from './Website/web'; // Import your Website component
-// import Chat from './Chat/Chat'; // You'll create this later
-// import Dashboard from './Dashboard/Dashboard'; // You'll create this later
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import LandingPage from './components/LandingPage';
+import Login from './Pages/login';
+import Register from './Pages/register';
+import ChatDashboard from './components/ChatDashboard';
+
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
 
 function App() {
-
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // Initially not logged in
-  const [userData, setUserData] = useState(null);
-
-  // Handle login success
-  const handleLoginSuccess = (userData) => {
-    setUserData(userData);
-    setIsLoggedIn(true);
-  };
-
-  // Handle logout
-  const handleLogout = () => {
-    setUserData(null);
-    setIsLoggedIn(false);
-  };
-
   return (
-    <>
-      <Website onLoginSuccess={handleLoginSuccess} />
-     
-    </>
-  )
+    <Router>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <ChatDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </Router>
+  );
 }
 
-export default App
+export default App;
